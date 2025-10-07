@@ -1,0 +1,109 @@
+Build a deployable application with frontend as react js and backend as node js, Express with prisma and Postgres rds, integrated to fully functionally, based on the below details
+ 
+Build a full-stack recruitment management portal called HireX for HR teams to create, review, and manage job requisitions from start to finish.
+The app must include three key areas:
+ 
+1.Create Job Requisition (multi-step form with conditional logic)
+ 
+2.Dashboard (list, filter, and manage requisitions)
+ 
+Profile Screen (view & edit user details)
+Tech Stack
+Frontend: React + TypeScript
+ 
+Backend: Node.js + Express
+ 
+1️⃣ Create Job Requisition Screen
+ 
+A wizard-style form with conditional steps based on Work Arrangement.
+ 
+Work Arrangement Options: Offshore or Onsite
+ 
+Steps
+ 
+Offshore: 5 steps
+ 
+Onsite: 5 steps + Step 6: Onsite Specific
+ 
+Provide strong validation (required fields, number ranges, conditional logic).
+ 
+Navigation & Draft Logic
+ 
+Each step displays Prev, Next, and Save & Continue buttons.
+ 
+Next: moves to the next step without validating the current step.
+ 
+Prev: goes back while retaining all entered data.
+ 
+Save & Continue: writes the current step’s data to the database as a Draft (creating or updating a draft record) without triggering validation for other steps.
+ 
+Returning to a draft auto-loads all previously saved data.
+ 
+Validation occurs only when the user clicks the final Submit button on the last step.
+ 
+Final Submit: validates the entire form across all steps. If successful, status changes to Submitted.
+Each step collects the following fields:
+Step 1 – Basic Details
+ 
+Job Type (dropdown: Permanent/Contract/Consultant, required)
+Job Title (dropdown from master data, required)
+Requested Date (date, required)
+Department (dropdown, required)
+Requested By (dropdown user list, required)
+Hiring Manager (dropdown user list, required)
+Number of Positions (number, required)
+Expected Date of Onboarding (date range, Offshore only)
+Ideal Start Date (date range, Onsite only)
+Billable (dropdown Yes/No, required)
+Client Billing Rate (number, required if Billable)
+Total Budget (min/max number, validate min ≤ max)
+Expected Salary Range (min/max number, Offshore only, validate min ≤ max)
+Step 2 – Skills & Qualifications
+Primary Skills (multi-select, required, from master data)
+Secondary Skills (multi-select)
+Certifications (multi-select)
+Experience (years, required)
+Education (text)
+Step 3 – Project & Client Information
+Project Name (text, required)
+Client Name (text, required)
+Business Unit (dropdown from master data, required)
+Project Location (text)
+Step 4 – Location & Shift Details
+Onsite Work Mode (dropdown: Remote/Hybrid/WFO, required)
+Onsite Location (text, required if not Remote)
+Onsite Days in Office (number, required if not Remote)
+Work Shift (dropdown from master data, required)
+Preferred Timezone (dropdown, optional)
+Step 5 – Job Descriptions & Expectations
+Job Purpose (textarea, required)
+Primary Duties (textarea, required)
+Good to Have (textarea)
+Job Specifications (textarea, required)
+Additional Notes (textarea)
+Step 6 – Onsite Specific (only when Work Arrangement = Onsite)
+Onsite Work Mode (dropdown: Remote/Hybrid/WFO, required)
+Onsite Location (text, required for Hybrid/WFO)
+Onsite Days in Office (number, required for Hybrid/WFO)
+Work Shift (dropdown from master data, required)
+Preferred Timezone (dropdown, optional)
+Additional Instructions (textarea)
+2️⃣ Dashboard Screen
+ 
+Central hub to view, search, and manage requisitions.
+ 
+Filters: Status, Department, Date Range, Job Type, Hiring Manager
+ 
+Global Search: job title, requisition number, department, requester
+ 
+Cards/List/Grid: Job Title, Department, Requested Date, Status badge, Positions, Hiring Manager
+ 
+Actions: Edit, View, Delete (respect role and status)
+ 
+Quick View: Expand/collapse details inline
+ 
+Create New: Prominent button to open the multi-step form
+ 
+Pagination & Sorting
+ 
+Summary Widgets: total requisitions, open positions, requisitions by status
